@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phones Store</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+padding:15px;
+}
+
+.products{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* card */
+
+.card{
+background:white;
+border-radius:16px;
+padding:20px;
+text-align:center;
+box-shadow:0 6px 14px rgba(0,0,0,0.08);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:contain;
+}
+
+/* colors */
+
+.colors{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+.colors span{
+padding:6px 10px;
+background:#eee;
+border-radius:10px;
+cursor:pointer;
+font-size:13px;
+}
+
+.colors span.active{
+background:black;
+color:white;
+}
+
+/* memory */
+
+.memory{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:10px 0;
+}
+
+.memory span{
+padding:6px 10px;
+background:#eee;
+border-radius:10px;
+cursor:pointer;
+font-size:13px;
+}
+
+.memory span.active{
+background:black;
+color:white;
+}
+
+/* button */
+
+.btn{
+background:black;
+color:white;
+border:none;
+padding:14px;
+width:100%;
+border-radius:12px;
+cursor:pointer;
+}
+
+/* modal */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.modal-content{
+background:white;
+padding:20px;
+border-radius:16px;
+width:90%;
+max-width:320px;
+text-align:center;
+}
+
+.device{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin:10px 0;
+}
+
+.device img{
+width:40px;
+}
+
+.plus{
+background:black;
+color:white;
+width:30px;
+height:30px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+
+/* cart */
+
+.cart{
+margin-top:25px;
+background:white;
+padding:15px;
+border-radius:16px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+.cart-item img{
+width:50px;
+}
+
+/* overlay */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+opacity:0;
+pointer-events:none;
+transition:.3s;
+}
+
+.overlay.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.check{
+font-size:90px;
+color:green;
+}
+
+.truck{
+font-size:60px;
+margin-top:20px;
+transform:translateX(-100vw);
+animation:drive 2s forwards;
+}
+
+@keyframes drive{
+to{transform:translateX(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="products">
+
+<!-- MAIN PHONE -->
+
+<div class="card">
+
+<div class="colors">
+<span class="active" onclick="changeColor(this,'g')">Green</span>
+<span onclick="changeColor(this,'b')">Blue</span>
+<span onclick="changeColor(this,'bl')">Black</span>
+</div>
+
+<img id="mainPhone" src="https://i.pinimg.com/736x/2d/e5/fc/2de5fc4bf9d7e89e00190ff579a89ed8.jpg">
+
+<div class="memory">
+<span class="active" onclick="mem(this)">30GB</span>
+<span onclick="mem(this)">150GB</span>
+<span onclick="mem(this)">1TB</span>
+</div>
+
+<button class="btn" onclick="openModal(this)">GET INSIGHTS</button>
+
+</div>
+
+<!-- OTHER PHONES -->
+
+<div class="card">
+
+<div class="colors">
+<span class="active">Green</span>
+<span>Blue</span>
+<span>Black</span>
+</div>
+
+<img src="https://i.pinimg.com/736x/1a/dc/6a/1adc6a6a6e7c9e1ef3f3e3192cafeba7.jpg">
+
+<div class="memory">
+<span class="active">30GB</span>
+<span>150GB</span>
+<span>1TB</span>
+</div>
+
+<button class="btn" onclick="openModal(this)">GET INSIGHTS</button>
+
+</div>
+
+<div class="card">
+
+<div class="colors">
+<span class="active">Green</span>
+<span>Blue</span>
+<span>Black</span>
+</div>
+
+<img src="https://i.pinimg.com/736x/e8/b3/ad/e8b3ad619de2ec1ee7d47c569cadca18.jpg">
+
+<div class="memory">
+<span class="active">150GB</span>
+<span>1TB</span>
+</div>
+
+<button class="btn" onclick="openModal(this)">GET INSIGHTS</button>
+
+</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart">
+<h3>Your Cart</h3>
+<div id="cart"></div>
+
+<button class="btn" onclick="checkout()">GET INSIGHTS</button>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+<div class="modal-content">
+
+<h3>Add devices</h3>
+
+<div class="device">
+<img src="https://i.pinimg.com/736x/4a/52/3f/4a523f1b80c7aa765212c4f641551395.jpg">
+<span>Headphones</span>
+<div class="plus" onclick="addExtra(this)">+</div>
+</div>
+
+<div class="device">
+<img src="https://i.pinimg.com/736x/ca/b7/84/cab784804462d5e9768f3064da71e2ee.jpg">
+<span>Watch</span>
+<div class="plus" onclick="addExtra(this)">+</div>
+</div>
+
+<div class="device">
+<img src="https://i.pinimg.com/736x/09/90/ed/0990ed25ffa10a02896579563fe19e58.jpg">
+<span>Charger</span>
+<div class="plus" onclick="addExtra(this)">+</div>
+</div>
+
+<button class="btn" onclick="addToCart()">ADD</button>
+
+</div>
+</div>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay">
+<i class="fa-solid fa-circle-check check"></i>
+<i class="fa-solid fa-truck truck"></i>
+</div>
+
+<script>
+
+let currentCard=null
+let extras=[]
+
+function changeColor(el,type){
+
+document.querySelectorAll(".colors span").forEach(s=>s.classList.remove("active"))
+el.classList.add("active")
+
+let img=document.getElementById("mainPhone")
+
+if(type==="g"){
+img.src="https://i.pinimg.com/736x/2d/e5/fc/2de5fc4bf9d7e89e00190ff579a89ed8.jpg"
+}
+if(type==="b"){
+img.src="https://i.pinimg.com/736x/13/71/5f/13715fc7873446ebedb8dcd77a9055f5.jpg"
+}
+if(type==="bl"){
+img.src="https://i.pinimg.com/736x/32/5e/d5/325ed53c3f477aa70de0d81c8d65691a.jpg"
+}
+
+}
+
+function mem(el){
+let parent=el.parentElement
+parent.querySelectorAll("span").forEach(s=>s.classList.remove("active"))
+el.classList.add("active")
+}
+
+function openModal(btn){
+currentCard=btn.parentElement
+extras=[]
+document.getElementById("modal").style.display="flex"
+}
+
+function addExtra(el){
+let name=el.parentElement.querySelector("span").innerText
+extras.push(name)
+el.style.background="green"
+}
+
+function addToCart(){
+
+let img=currentCard.querySelector("img").src
+
+let item=document.createElement("div")
+item.className="cart-item"
+
+item.innerHTML=`<img src="${img}"> Phone + ${extras.join(", ")}`
+
+document.getElementById("cart").appendChild(item)
+
+document.getElementById("modal").style.display="none"
+
+}
+
+function checkout(){
+
+document.getElementById("overlay").classList.add("show")
+
+confetti({particleCount:200,spread:120})
+
+setTimeout(()=>{
+document.getElementById("overlay").classList.remove("show")
+},3000)
+
+}
+
+</script>
+
+</body>
+</html>
